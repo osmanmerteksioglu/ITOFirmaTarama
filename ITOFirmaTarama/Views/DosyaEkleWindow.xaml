@@ -1,0 +1,43 @@
+<Window x:Class="ITOFirmaTarama.Views.DosyaEkleWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dosyayı İçe Aktar" Height="420" Width="480"
+        WindowStartupLocation="CenterOwner" Background="{StaticResource BgBrush}"
+        ResizeMode="NoResize">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="{Binding DosyaAdi}" FontWeight="Bold" FontSize="14" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Durum:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="SemiBold"/>
+            <RadioButton GroupName="Durum" Content="Faal" IsChecked="{Binding FaalSecili}" Margin="0,0,16,0" VerticalAlignment="Center"/>
+            <RadioButton GroupName="Durum" Content="Askıda" IsChecked="{Binding AskidaSecili}" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <TextBlock Grid.Row="2" Text="İçe aktarılacak sayfa(lar):" FontWeight="SemiBold" Margin="0,0,0,6"/>
+
+        <Border Grid.Row="3" Background="White" BorderBrush="{StaticResource BorderBrush2}" BorderThickness="1" CornerRadius="6">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="8">
+                <ItemsControl ItemsSource="{Binding Sayfalar}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <CheckBox Content="{Binding Ad}" IsChecked="{Binding Secili}" Margin="2,4"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Vazgeç" Style="{StaticResource SecondaryButton}" Width="90" Margin="0,0,8,0" Click="Vazgec_Click"/>
+            <Button Content="İçe Aktar" Style="{StaticResource PrimaryButton}" Width="110" Click="Aktar_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
