@@ -76,20 +76,3 @@ ITOFirmaTarama/
     Yetki_Belgesi_Sablon.docx  Word şablonu (uygulamayla birlikte kopyalanır)
 ```
 
-## 5) Bilinen sınırlamalar / ileride eklenebilecekler
-
-- **Sütun adları değişirse**: içe aktarma sütun **başlığına göre** eşleştiği için
-  (`Ticaret Sicil no`, `Ünvan`, `İlçe`, ...) sütun sırası değişse bile çalışır;
-  ama başlık **metni** değişirse (ör. "Ünvan" yerine "Firma Adı") o sütun boş
-  gelir. Gerekirse `ExcelImportService.cs` içindeki metin eşleşmelerini güncelleyin.
-- **Aynı firma birden fazla komitede** olabilir (bir firma birden fazla meslek
-  grubuna kayıtlı olabilir) — bu normal kabul edilip mükerrer kayıt silinmiyor;
-  isterseniz "Ticaret Sicil No + Komite" bazında tekilleştirme eklenebilir.
-- **Toplu yetki belgesi** (filtrelenen tüm firmalar için tek seferde belge
-  üretme) şu an yok, istenirse kolayca eklenir.
-- **Excel'e/CSV'ye aktarma** (filtrelenmiş sonuç listesini dışa aktarma) şu an yok.
-- Uygulama şu an **tek kullanıcılı, yerel** çalışıyor (veriler sadece kendi
-  bilgisayarınızda, bellek + ayar dosyasında tutuluyor); ekip olarak ortak
-  kullanmak isterseniz paylaşımlı bir veritabanına taşımak gerekir.
-
-Bunlardan istediğinizi söyleyin, bir sonraki adımda ekleyelim.
